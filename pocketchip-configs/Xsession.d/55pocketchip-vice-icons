@@ -1,0 +1,4 @@
+# GLib falls back to VICE's embedded resources for files outside the overlay.
+if [ -r /usr/share/vice/common/C64_48.png ]; then
+    export G_RESOURCE_OVERLAYS="${G_RESOURCE_OVERLAYS:+$G_RESOURCE_OVERLAYS:}/org/pokefinder/vice=/usr/share/pocketchip/vice-icons"
+fi
