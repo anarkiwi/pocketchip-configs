@@ -107,10 +107,6 @@ focus_home_screen = function ()
     end
 end
 
-hide_mouse_cursor = function ()
-    -- hide mouse pointer on root window
-    awful.spawn.with_shell("xsetroot -cursor $HOME/.config/awesome/blank_ptr.xbm $HOME/.config/awesome/blank_ptr.xbm")
-end
 -- }}}
 
 -- {{{ Variable definitions
@@ -197,12 +193,6 @@ awful.rules.rules = {
 -- }}}
 
 -- {{{ Signals
--- Signal function to execute when a new client appears.
-
-client.connect_signal("focus", function (c)
-  hide_mouse_cursor()
-end)
-
 client.connect_signal("unfocus", function (c)
   if c == onboard.client then
       awful.spawn("xdotool search --name ahoy windowactivate", false)
@@ -244,7 +234,8 @@ end)
 -- }}}
 
 -- {{{ Startup applications
-hide_mouse_cursor()
+local blank = os.getenv("HOME") .. "/.config/awesome/blank_ptr.xbm"
+awful.spawn({"xsetroot", "-cursor", blank, blank}, false)
 
 -- load keymapping
 awful.spawn.with_shell("setxkbmap pocketchip")

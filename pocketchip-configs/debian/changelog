@@ -1,3 +1,9 @@
+pocketchip-configs (1.1) trixie; urgency=medium
+
+  * Set the blank root cursor once at Awesome startup.
+
+ -- PocketCHIP packages <noreply@github.com>  Tue, 29 Dec 2026 08:13:19 +0000
+
 pocketchip-configs (1.0) trixie; urgency=low
 
   * Split the shared/hardware configs out into chip-configs (asound, sun4i-ts
