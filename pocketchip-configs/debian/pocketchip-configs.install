@@ -1,2 +1,3 @@
 skel /etc/
 share/* /usr/share/
+Xsession.d /etc/X11/
