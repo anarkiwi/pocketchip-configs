@@ -1,0 +1,1 @@
+ACTION=="add|bind", SUBSYSTEM=="platform", DRIVER=="cpufreq-dt", RUN+="/usr/lib/udev/pocketchip-cpufreq /sys/devices/system/cpu/cpufreq"
