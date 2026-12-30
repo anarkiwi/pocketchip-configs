@@ -9,6 +9,7 @@ FROM deps AS test
 COPY --from=package /build/*.deb /build/
 RUN dpkg-deb -x /build/*.deb / && cp -R /etc/skel/.config /root/
 COPY tests/ /tests/
+RUN sh /tests/cpufreq.sh
 RUN timeout 30 xvfb-run -a awesome -c /tests/focus.lua && test -f /tmp/passed
 FROM test AS icons
 RUN . /etc/X11/Xsession.d/55pocketchip-vice-icons && test -z "$G_RESOURCE_OVERLAYS"

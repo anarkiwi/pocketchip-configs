@@ -1,3 +1,5 @@
 skel /etc/
 share/* /usr/share/
 Xsession.d /etc/X11/
+udev/*.rules /usr/lib/udev/rules.d/
+udev/pocketchip-cpufreq /usr/lib/udev/

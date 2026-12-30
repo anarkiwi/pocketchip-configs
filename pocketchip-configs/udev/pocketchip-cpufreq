@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$1"
+governor=policy0/scaling_governor
+[ -r "$governor" ] && [ "$(cat "$governor")" = schedutil ] || exit 0
+echo ondemand >"$governor"
+[ -r ondemand/sampling_rate ] && [ -w ondemand/sampling_down_factor ] || exit 0
+rate=$(cat ondemand/sampling_rate)
+# Cover one PAL frame before resampling after a full-load boost.
+frame_us=$((1000000 / 50))
+echo "$(((frame_us + rate - 1) / rate))" >ondemand/sampling_down_factor
